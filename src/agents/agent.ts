@@ -55,6 +55,8 @@ export class Agent {
     for (let i = 0; i < this.maxIterations; i++) {
       const response = await this.llm.chat(messages, options)
 
+      console.log(response);
+
       if (!response.tool_calls) {
         return {
           message: response.content,
